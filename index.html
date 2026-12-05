@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d38">
+  <title>MediStock | Pharmacy workspace</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard"><span aria-hidden="true">+</span>MediStock</a>
+      <nav aria-label="Workspace">
+        <a href="#dashboard">Overview</a>
+        <a href="#medicines">Medicines</a>
+        <a href="#expiry">Expiry tracking</a>
+        <a href="#checkout">Point of sale</a>
+        <a href="#sales">Sales history</a>
+      </nav>
+      <p class="sidebar-note">Classroom demo<br>Fictional records</p>
+    </aside>
+
+    <main>
+      <p class="panel error" id="storage-warning" role="alert" hidden>Enable browser storage to load the demo records.</p>
+      <section class="page" id="dashboard" aria-labelledby="dashboard-title">
+        <header class="welcome">
+          <div>
+            <p class="section-label">Pharmacy workspace</p>
+            <h1 id="dashboard-title">Stock overview</h1>
+            <p>Check available medicines and see which batches need attention.</p>
+          </div>
+          <a class="button primary" href="#checkout">New sale</a>
+        </header>
+        <div class="metrics">
+          <section>
+            <h2>Available units</h2>
+            <p id="available-units">0</p>
+          </section>
+          <section>
+            <h2>Expiring within 30 days</h2>
+            <p id="expiring-batches">0</p>
+          </section>
+          <section>
+            <h2>Today's revenue</h2>
+            <p id="today-revenue">₹0.00</p>
+          </section>
+        </div>
+        <section class="panel">
+          <div class="section-heading">
+            <h2>Stock alerts</h2>
+            <a href="#expiry">View expiry tracking</a>
+          </div>
+          <ul id="stock-alerts" class="stock-alerts"></ul>
+        </section>
+      </section>
+
+      <section class="page" id="medicines" aria-labelledby="medicines-title">
+        <header>
+          <h1 id="medicines-title">Medicines</h1>
+          <p>Review sellable stock and receive a new batch.</p>
+        </header>
+        <section class="panel">
+          <div class="section-heading">
+            <h2>Medicine catalogue</h2>
+            <label class="search">
+              Search
+              <input id="search" type="search" placeholder="Medicine name">
+            </label>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Medicine</th>
+                  <th scope="col">Available</th>
+                  <th scope="col">On hand</th>
+                  <th scope="col">Next expiry</th>
+                </tr>
+              </thead>
+              <tbody id="medicine-rows"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="medicine-empty">No matching medicines.</p>
+        </section>
+        <section class="panel">
+          <h2>Receive batch</h2>
+          <p>Use an existing medicine name or enter a new one.</p>
+          <form id="receive-form">
+            <div class="fields">
+              <label>
+                Medicine
+                <input name="medicine" list="medicine-names" required maxlength="70">
+              </label>
+              <datalist id="medicine-names"></datalist>
+              <label>
+                Batch code
+                <input name="batch" required maxlength="24">
+              </label>
+              <label>
+                Quantity
+                <input name="quantity" type="number" min="1" max="100000" step="1" required>
+              </label>
+              <label>
+                Unit price (₹)
+                <input name="price" type="number" min="0.01" max="100000" step="0.01" required>
+              </label>
+              <label>
+                Expiry date
+                <input name="expiry" type="date" required>
+              </label>
+            </div>
+            <button class="primary">Save batch</button>
+            <p id="receive-message" role="status"></p>
+          </form>
+        </section>
+      </section>
+
+      <section class="page" id="expiry" aria-labelledby="expiry-title">
+        <header>
+          <h1 id="expiry-title">Expiry tracking</h1>
+          <p>Batches with stock, ordered by expiry date.</p>
+        </header>
+        <section class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Medicine</th>
+                  <th scope="col">Batch</th>
+                  <th scope="col">On hand</th>
+                  <th scope="col">Expiry date</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="expiry-rows"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="expiry-empty">No batches with stock.</p>
+        </section>
+      </section>
+
+      <section class="page" id="checkout" aria-labelledby="checkout-title">
+        <header>
+          <h1 id="checkout-title">Point of sale</h1>
+          <p>Bill one medicine per invoice. Stock comes from the earliest-expiring eligible batch.</p>
+        </header>
+        <section class="panel checkout-panel">
+          <h2>New invoice</h2>
+          <form id="sale-form">
+            <div class="fields">
+              <label>
+                Medicine
+                <select name="medicine" required></select>
+              </label>
+              <label>
+                Quantity
+                <input name="quantity" type="number" min="1" max="100000" step="1" value="1" required>
+              </label>
+              <label>
+                Payment
+                <select name="payment" required>
+                  <option>Cash</option>
+                  <option>UPI</option>
+                  <option>Card</option>
+                </select>
+              </label>
+            </div>
+            <dl class="totals">
+              <div>
+                <dt>Subtotal</dt>
+                <dd id="quote-subtotal">—</dd>
+              </div>
+              <div>
+                <dt>Demo tax (5%)</dt>
+                <dd id="quote-tax">—</dd>
+              </div>
+              <div>
+                <dt>Total</dt>
+                <dd id="quote-total">—</dd>
+              </div>
+            </dl>
+            <button class="primary">Complete sale</button>
+            <p id="sale-message" role="status"></p>
+          </form>
+        </section>
+      </section>
+
+      <section class="page" id="sales" aria-labelledby="sales-title">
+        <header>
+          <h1 id="sales-title">Sales history</h1>
+          <p>Reopen or print an invoice saved in this browser.</p>
+        </header>
+        <section class="panel">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Invoice</th>
+                  <th scope="col">Date</th>
+                  <th scope="col">Medicine</th>
+                  <th scope="col">Payment</th>
+                  <th scope="col">Total</th>
+                  <th scope="col">Action</th>
+                </tr>
+              </thead>
+              <tbody id="sale-rows"></tbody>
+            </table>
+          </div>
+          <p class="empty" id="sales-empty">Completed sales will appear here.</p>
+        </section>
+      </section>
+
+      <noscript><p class="panel">Enable JavaScript to load demo stock, calculate a sale, and save records.</p></noscript>
+    </main>
+  </div>
+
+  <dialog id="invoice" aria-labelledby="invoice-title">
+    <div class="section-heading">
+      <h2 id="invoice-title">Invoice</h2>
+      <form method="dialog"><button>Close</button></form>
+    </div>
+    <p id="invoice-details"></p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Medicine</th>
+            <th scope="col">Batch</th>
+            <th scope="col">Units</th>
+            <th scope="col">Unit price</th>
+            <th scope="col">Amount</th>
+          </tr>
+        </thead>
+        <tbody id="invoice-rows"></tbody>
+      </table>
+    </div>
+    <dl class="totals">
+      <div>
+        <dt>Subtotal</dt>
+        <dd id="invoice-subtotal"></dd>
+      </div>
+      <div>
+        <dt>Demo tax (5%)</dt>
+        <dd id="invoice-tax"></dd>
+      </div>
+      <div>
+        <dt>Total</dt>
+        <dd id="invoice-total"></dd>
+      </div>
+    </dl>
+    <button id="print-invoice" class="primary">Print invoice</button>
+  </dialog>
+
+  <!-- Fictional opening stock. Expiry offsets are relative to the first visit.
+       Prices are stored in paise. Each entry is a separate batch. -->
+  <template id="opening-stock">
+    <ul>
+      <li data-code="DEMO-02" data-units="2" data-price="800" data-expires-in="12">
+        Demo Pain Relief
+      </li>
+      <li data-code="DEMO-01" data-units="4" data-price="1000" data-expires-in="90">
+        Demo Pain Relief
+      </li>
+      <li data-code="DEMO-00" data-units="8" data-price="800" data-expires-in="-4">
+        Demo Pain Relief
+      </li>
+      <li data-code="VIT-01" data-units="42" data-price="600" data-expires-in="75">
+        Demo Vitamin C
+      </li>
+      <li data-code="ANT-01" data-units="15" data-price="450" data-expires-in="21">
+        Demo Antacid
+      </li>
+      <li data-code="ORS-01" data-units="28" data-price="2500" data-expires-in="135">
+        Demo Oral Rehydration
+      </li>
+      <li data-code="ZNC-01" data-units="19" data-price="500" data-expires-in="110">
+        Demo Zinc
+      </li>
+    </ul>
+  </template>
+  <template id="stock-alert"><li></li></template>
+  <template id="no-stock-alert"><li>No expired or soon-expiring stock.</li></template>
+  <template id="invoice-action"><button type="button">View invoice</button></template>
+</body>
+</html>
+
