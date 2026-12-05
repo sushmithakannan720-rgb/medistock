@@ -138,6 +138,37 @@ function bind(id, action, status) {
   };
 }
 
+function showWorkspace(signedIn) {
+  $("sign-in-screen").hidden = signedIn;
+  $("workspace").hidden = !signedIn;
+  if (signedIn) render();
+}
+
+$("sign-in-form").onsubmit = (event) => {
+  event.preventDefault();
+  const { email, password } = Object.fromEntries(new FormData(event.currentTarget));
+  if (email.trim().toLowerCase() !== "admin@medistock.demo" || password !== "MediStockDemo") {
+    $("sign-in-message").textContent = "Use the demo email and password shown below.";
+    return;
+  }
+  try {
+    sessionStorage.setItem("medistock.demo.signed-in", "yes");
+    showWorkspace(true);
+    $("workspace").querySelector("nav a").focus();
+  } catch {
+    showWorkspace(false);
+    $("sign-in-message").textContent = "Allow browser storage to use this demo.";
+  }
+};
+
+$("sign-out").onclick = () => {
+  sessionStorage.removeItem("medistock.demo.signed-in");
+  if ($("invoice").open) $("invoice").close();
+  $("sign-in-message").textContent = "";
+  showWorkspace(false);
+  $("sign-in-form").elements.email.focus();
+};
+
 bind("receive-form", receive, "receive-message");
 bind("sale-form", checkout, "sale-message");
 $("search").oninput = render;
@@ -152,7 +183,7 @@ try {
     save({ batches, sales: [] });
   }
   $("receive-form").elements.expiry.min = day();
-  render();
+  showWorkspace(sessionStorage.getItem("medistock.demo.signed-in") === "yes");
 } catch {
-  $("storage-warning").hidden = false;
+  $("sign-in-message").textContent = "Allow browser storage to use this demo.";
 }

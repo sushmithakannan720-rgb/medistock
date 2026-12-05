@@ -124,6 +124,60 @@ nav a:hover, body:not(:has(.page:target)) nav a[href="#dashboard"], body:has(#da
   font-size: .9rem;
 }
 
+.sign-in-screen {
+  display: grid;
+  min-height: 100dvh;
+  place-items: center;
+  padding: 1rem;
+  background: linear-gradient(135deg, #123d38 0 48%, #d4eee0 48%);
+}
+
+.sign-in-screen[hidden],
+.layout[hidden] {
+  display: none;
+}
+
+.sign-in-card {
+  width: min(100%, 450px);
+  padding: clamp(1.3rem, 4vw, 2.4rem);
+  border-radius: 1rem;
+  background: white;
+  box-shadow: 0 15px 55px #103f3833;
+}
+
+.sign-in-card h1 {
+  margin: .4rem 0 .7rem;
+}
+
+.sign-in-brand {
+  color: var(--green);
+  font-weight: 750;
+}
+
+.sign-in-card form {
+  display: grid;
+  gap: .85rem;
+  margin: 1rem 0 .5rem;
+}
+
+.sign-in-card .demo-access {
+  margin: 0 0 .75rem;
+  padding: .75rem;
+  border-radius: .5rem;
+  background: var(--paper);
+  color: var(--muted);
+}
+
+#sign-out {
+  margin: .85rem .55rem 0;
+}
+
+@media (max-width: 760px) {
+  #sign-out {
+    align-self: flex-start;
+  }
+}
+
 main {
   min-width: 0;
   width: min(100%, 1400px);

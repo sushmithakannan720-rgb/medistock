@@ -9,7 +9,23 @@
   <script src="app.js" defer></script>
 </head>
 <body>
-  <div class="layout">
+  <section id="sign-in-screen" class="sign-in-screen" aria-labelledby="sign-in-title">
+    <div class="sign-in-card">
+      <p class="sign-in-brand">MediStock Classroom</p>
+      <h1 id="sign-in-title">Sign in</h1>
+      <p>Use the fictional account below to open the pharmacy demo.</p>
+      <form id="sign-in-form">
+        <label>Email <input name="email" type="email" value="admin@medistock.demo" required></label>
+        <label>Password <input name="password" type="password" value="MediStockDemo" required></label>
+        <button class="primary">Sign in</button>
+        <p id="sign-in-message" class="error" role="alert"></p>
+      </form>
+      <p class="demo-access">Demo email <strong>admin@medistock.demo</strong><br>Demo password <strong>MediStockDemo</strong></p>
+      <a href="guides/index.html">Demo and viva guides</a>
+      <noscript><p>Enable JavaScript to sign in and use the demo.</p></noscript>
+    </div>
+  </section>
+  <div id="workspace" class="layout" hidden>
     <aside class="sidebar">
       <a class="brand" href="#dashboard"><span aria-hidden="true">+</span>MediStock</a>
       <nav aria-label="Workspace">
@@ -21,6 +37,7 @@
         <a href="guides/index.html">Demo and viva guides</a>
       </nav>
       <p class="sidebar-note">Classroom demo<br>Fictional records</p>
+      <button id="sign-out" type="button">Sign out</button>
     </aside>
 
     <main>
