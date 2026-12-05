@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d38">
+  <title>FEFO and billing | MediStock Classroom</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="guides.css">
+</head>
+<body class="guide">
+  <header class="guide-header">
+    <div class="guide-header-inner">
+      <a class="brand" href="../index.html"><span aria-hidden="true">+</span>MediStock</a>
+      <nav aria-label="Study guides">
+        <a href="index.html">Guide index</a>
+        <a href="video.html">Video script</a>
+        <a href="presentation.html">Presentation script</a>
+      </nav>
+    </div>
+  </header>
+  <main class="guide-main">
+    <header class="guide-title">
+      <p class="guide-author">K. Sushmitha</p>
+      <h1>FEFO and billing</h1>
+      <p>Viva questions from the classroom source. Open each follow-up after practising the core answer.</p>
+      <a class="button primary" href="../index.html">Open the demo</a>
+    </header>
+    <section class="question" id="question-19" aria-labelledby="question-19-title">
+      <h2 id="question-19-title">19. What does FEFO mean, and how does the code apply it?</h2>
+      <p class="answer">First Expiry, First Out means stock that expires sooner is sold first. allocateFefo() filters for the chosen medicine, positive quantity and a valid expiry. It sorts those batches by expiry, with the batch id breaking ties.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Point to the eligibility filter and expiry sort in allocateFefo().</dd>
+      </dl>
+      <details>
+        <summary>How does FIFO differ?</summary>
+        <p>FIFO uses order of arrival. FEFO uses the earliest valid expiry date first. This project uses the batch ID only as a tie-breaker for equal dates.</p>
+      </details>
+    </section>
+    <section class="question" id="question-20" aria-labelledby="question-20-title">
+      <h2 id="question-20-title">20. What does Math.min(batch.quantity, quantity) do?</h2>
+      <p class="answer">It takes the smaller of the units in the current batch and the units still needed. The loop subtracts that amount from the remaining quantity and stops when the order is filled.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Trace the values of quantity during a three-unit sale.</dd>
+      </dl>
+      <details>
+        <summary>What does the third eligible batch do once the request is filled?</summary>
+        <p>Nothing. The loop breaks as soon as remaining quantity reaches zero, so further eligible batches keep their existing stock.</p>
+      </details>
+    </section>
+    <section class="question" id="question-21" aria-labelledby="question-21-title">
+      <h2 id="question-21-title">21. What occurs if a customer asks for seven units of Demo Pain Relief?</h2>
+      <p class="answer">Fresh demo stock has six unexpired units and eight expired units. The function counts six eligible units, throws an error, and creates no invoice. The expired stock has no effect on the sellable quantity.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Enter 7 units of Demo Pain Relief, then check Sales history.</dd>
+      </dl>
+      <details>
+        <summary>Why is the on-hand figure higher than available?</summary>
+        <p>On hand includes positive quantities in expired batches. Available is calculated only from batches whose expiry date has not passed.</p>
+      </details>
+    </section>
+    <section class="question" id="question-22" aria-labelledby="question-22-title">
+      <h2 id="question-22-title">22. What happens on the expiry date itself?</h2>
+      <p class="answer">The check is batch.expiry &gt;= today, so a batch is still eligible on the date printed in the demo records. It becomes expired the next day according to the browser’s local calendar. A real pharmacy would define the exact cutoff as a business rule.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Compare today’s date with an expiry date in the batch data.</dd>
+      </dl>
+      <details>
+        <summary>Can daylight saving affect the number of remaining hours?</summary>
+        <p>Calendar-day comparison uses date strings in this demo. It does not subtract a fixed number of milliseconds to determine expiry.</p>
+      </details>
+    </section>
+    <section class="question" id="question-23" aria-labelledby="question-23-title">
+      <h2 id="question-23-title">23. Can you calculate the three-unit demo sale by hand?</h2>
+      <p class="answer">Take two units from DEMO-02 at ₹8 each and one from DEMO-01 at ₹10. The subtotal is ₹26.00. The 5% demo tax is ₹1.30, and the total is ₹27.30. The earlier batch is empty, and the later batch has three units left.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Compute each row independently before looking at the total.</dd>
+      </dl>
+      <details>
+        <summary>Why does the invoice keep the batch price?</summary>
+        <p>Different batches can have different unit prices. FEFO returns the allocated batch and its price. The invoice records that price when the sale is made.</p>
+      </details>
+    </section>
+    <section class="question" id="question-24" aria-labelledby="question-24-title">
+      <h2 id="question-24-title">24. Why store prices in paise?</h2>
+      <p class="answer">JavaScript uses binary floating-point numbers, and some decimal fractions cannot be represented exactly. MediStock stores prices and intermediate amounts as whole paise. It rounds the computed tax once and formats the final amount in rupees for display.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Point to the prices in the opening-stock template and follow them to amount().</dd>
+      </dl>
+      <details>
+        <summary>Why call Math.round for tax?</summary>
+        <p>The tax calculation can produce a fraction of a paise. The bill rounds once to a whole number of paise and converts to display rupees at the edge.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="guide-footer">
+    <a href="index.html">All MediStock guides</a>
+    <p>Classroom edition · Fictional demo records</p>
+  </footer>
+</body>
+</html>

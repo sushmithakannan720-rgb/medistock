@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d38">
+  <title>JavaScript and the DOM | MediStock Classroom</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="guides.css">
+</head>
+<body class="guide">
+  <header class="guide-header">
+    <div class="guide-header-inner">
+      <a class="brand" href="../index.html"><span aria-hidden="true">+</span>MediStock</a>
+      <nav aria-label="Study guides">
+        <a href="index.html">Guide index</a>
+        <a href="video.html">Video script</a>
+        <a href="presentation.html">Presentation script</a>
+      </nav>
+    </div>
+  </header>
+  <main class="guide-main">
+    <header class="guide-title">
+      <p class="guide-author">K. Sushmitha</p>
+      <h1>JavaScript and the DOM</h1>
+      <p>Viva questions from the classroom source. Open each follow-up after practising the core answer.</p>
+      <a class="button primary" href="../index.html">Open the demo</a>
+    </header>
+    <section class="question" id="question-13" aria-labelledby="question-13-title">
+      <h2 id="question-13-title">13. How do FormData and Object.fromEntries work together?</h2>
+      <p class="answer">FormData collects named form controls as key-value pairs. Object.fromEntries turns the pairs into an object, so checkout can read values.medicine and values.quantity. Input values arrive as strings and need numeric conversion before arithmetic.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>In the submit handler, point to Object.fromEntries(new FormData(form)).</dd>
+      </dl>
+      <details>
+        <summary>What would happen if two controls shared the same name?</summary>
+        <p>FormData can hold both values. Converting its entries to a plain object keeps the later value for a repeated key. This project’s billing fields have distinct names.</p>
+      </details>
+    </section>
+    <section class="question" id="question-14" aria-labelledby="question-14-title">
+      <h2 id="question-14-title">14. Why use Number.isInteger after Number()?</h2>
+      <p class="answer">Number() converts a form string to a number. Number.isInteger() rejects decimals and NaN. calculate() also checks the allowed quantity range. Number("") returns zero, which the lower-limit check rejects.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Try a fractional or zero sale quantity in the Quantity input.</dd>
+      </dl>
+      <details>
+        <summary>What layer rejects these entries?</summary>
+        <p>The browser uses type, min, max, required and step before submitting. Checkout also checks the converted whole-number quantity before allocating stock.</p>
+      </details>
+    </section>
+    <section class="question" id="question-15" aria-labelledby="question-15-title">
+      <h2 id="question-15-title">15. What do map, filter, reduce and sort do in app.js?</h2>
+      <p class="answer">map turns data into a new list, for example invoice rows. filter selects matching batches. reduce adds quantities or amounts. sort orders a list in place, so FEFO sorts the new array made by filter() and preserves the original list order.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Find filter() and sort() in allocateFefo().</dd>
+      </dl>
+      <details>
+        <summary>Does sort() create a new array?</summary>
+        <p>No. It mutates its input array. Here filter() already created a separate array before sort() runs.</p>
+      </details>
+    </section>
+    <section class="question" id="question-16" aria-labelledby="question-16-title">
+      <h2 id="question-16-title">16. How are table cells filled safely?</h2>
+      <p class="answer">rows() creates table rows and cells with browser DOM methods. With a string, append inserts plain text. The invoice action can also pass a real button node, keeping entered catalogue text out of HTML markup.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Compare insertCell().append() with template cloning for the invoice button.</dd>
+      </dl>
+      <details>
+        <summary>What would innerHTML do differently?</summary>
+        <p>innerHTML parses its input as markup. Using append with plain strings keeps user-entered catalogue values as text.</p>
+      </details>
+    </section>
+    <section class="question" id="question-17" aria-labelledby="question-17-title">
+      <h2 id="question-17-title">17. What does the submit listener do?</h2>
+      <p class="answer">It calls preventDefault() to stop normal browser form navigation. It reads the form once, disables the submit control while the operation runs, then calls the matching action. After a successful save it clears the form and refreshes the displayed data.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Point to preventDefault(), the stock write and the final render call.</dd>
+      </dl>
+      <details>
+        <summary>Why disable the button while the write is running?</summary>
+        <p>It prevents ordinary rapid resubmissions in that tab. The storage lock handles overlapping writes across cooperating browser tabs when Web Locks is available.</p>
+      </details>
+    </section>
+    <section class="question" id="question-18" aria-labelledby="question-18-title">
+      <h2 id="question-18-title">18. Where are closures used?</h2>
+      <p class="answer">The submit callback retains access to form, action and status from bind(). The same binder serves both Receive batch and Point of sale. The View invoice handler keeps access to the sale for its own row.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Find the button event handler inside the Sales history loop.</dd>
+      </dl>
+      <details>
+        <summary>What variable is retained?</summary>
+        <p>The handler retains that iteration’s sale. Even after render() returns, the handler can open the correct invoice.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="guide-footer">
+    <a href="index.html">All MediStock guides</a>
+    <p>Classroom edition · Fictional demo records</p>
+  </footer>
+</body>
+</html>

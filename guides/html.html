@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d38">
+  <title>HTML structure | MediStock Classroom</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="guides.css">
+</head>
+<body class="guide">
+  <header class="guide-header">
+    <div class="guide-header-inner">
+      <a class="brand" href="../index.html"><span aria-hidden="true">+</span>MediStock</a>
+      <nav aria-label="Study guides">
+        <a href="index.html">Guide index</a>
+        <a href="video.html">Video script</a>
+        <a href="presentation.html">Presentation script</a>
+      </nav>
+    </div>
+  </header>
+  <main class="guide-main">
+    <header class="guide-title">
+      <p class="guide-author">K. Sushmitha</p>
+      <h1>HTML structure</h1>
+      <p>Viva questions from the classroom source. Open each follow-up after practising the core answer.</p>
+      <a class="button primary" href="../index.html">Open the demo</a>
+    </header>
+    <section class="question" id="question-1" aria-labelledby="question-1-title">
+      <h2 id="question-1-title">1. Why does the project use &lt;!doctype html&gt; and a viewport meta tag?</h2>
+      <p class="answer">The doctype puts the browser in standards mode. The viewport declaration tells mobile browsers to use the device width for layout. Without it, a mobile browser could use a wider virtual viewport and shrink the result, changing when the CSS breakpoint takes effect.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Open index.html at the start of the file and point to the doctype and viewport tags.</dd>
+      </dl>
+      <details>
+        <summary>What changes if the viewport is narrow?</summary>
+        <p>The mobile media query can apply at the intended width. The sidebar becomes a row of links, while wide tables scroll inside their own wrapper.</p>
+      </details>
+    </section>
+    <section class="question" id="question-2" aria-labelledby="question-2-title">
+      <h2 id="question-2-title">2. Why does app.js use defer?</h2>
+      <p class="answer">The external classic script can download while HTML is being parsed. With defer it runs after parsing, so the forms, templates and invoice dialog are already in the DOM when app.js selects them. async would allow the script to run as soon as it loads.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Open app.js and point to the call that searches for sale-form.</dd>
+      </dl>
+      <details>
+        <summary>What difference would module scripts make?</summary>
+        <p>External module scripts are deferred by default and have module scope. This app uses one classic external script, so it needs the explicit defer attribute.</p>
+      </details>
+    </section>
+    <section class="question" id="question-3" aria-labelledby="question-3-title">
+      <h2 id="question-3-title">3. What is the difference between an input’s name, id and label?</h2>
+      <p class="answer">The name becomes the key in submitted form data. An id uniquely identifies an element for selectors or references. A label gives the input an accessible name. In MediStock the inputs sit inside their labels, so clicking a label can focus its control.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Click on the Quantity label, then locate name="quantity" in the HTML.</dd>
+      </dl>
+      <details>
+        <summary>Why is the label useful when using a keyboard or screen reader?</summary>
+        <p>The related control gets a human-readable accessible name. Visible labels also remain available when the input already has a value.</p>
+      </details>
+    </section>
+    <section class="question" id="question-4" aria-labelledby="question-4-title">
+      <h2 id="question-4-title">4. What does the opening-stock template do?</h2>
+      <p class="answer">The browser parses the template contents but keeps them out of the displayed page. seed() reads the list items from template.content. Each item holds a medicine name and custom data attributes for batch code, units, price in paise, and days until expiry.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Find the Demo Pain Relief entries inside the opening-stock template.</dd>
+      </dl>
+      <details>
+        <summary>Where does the date come from?</summary>
+        <p>The HTML stores a day offset. During seeding, day() applies that offset to the browser’s current local date, then stores the resulting date with the batch.</p>
+      </details>
+    </section>
+    <section class="question" id="question-5" aria-labelledby="question-5-title">
+      <h2 id="question-5-title">5. Why use a template for the View invoice button?</h2>
+      <p class="answer">HTML defines the button once. JavaScript clones it for each sale and connects the clone to that specific invoice. Without cloning, moving one button into another row would remove it from its previous row.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Reopen an invoice from Sales history and identify the button template.</dd>
+      </dl>
+      <details>
+        <summary>Could the button keep a data attribute instead?</summary>
+        <p>Yes. A delegated handler could read an invoice ID from the attribute and look up the sale. This version attaches a short handler to each cloned button.</p>
+      </details>
+    </section>
+    <section class="question" id="question-6" aria-labelledby="question-6-title">
+      <h2 id="question-6-title">6. Why use a dialog for invoices?</h2>
+      <p class="answer">Calling showModal() opens a native modal and makes background content inert. aria-labelledby associates the invoice heading with the dialog. The Close button belongs to a form with method="dialog", so the browser closes it directly.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Open an invoice and press Escape. Open it again and click Close.</dd>
+      </dl>
+      <details>
+        <summary>What does display:none on a normal div fail to provide by itself?</summary>
+        <p>It only controls visibility. The native dialog provides top-layer behavior and makes the background inert when opened with showModal().</p>
+      </details>
+    </section>
+  </main>
+  <footer class="guide-footer">
+    <a href="index.html">All MediStock guides</a>
+    <p>Classroom edition · Fictional demo records</p>
+  </footer>
+</body>
+</html>

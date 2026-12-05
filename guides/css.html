@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d38">
+  <title>CSS layout | MediStock Classroom</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="guides.css">
+</head>
+<body class="guide">
+  <header class="guide-header">
+    <div class="guide-header-inner">
+      <a class="brand" href="../index.html"><span aria-hidden="true">+</span>MediStock</a>
+      <nav aria-label="Study guides">
+        <a href="index.html">Guide index</a>
+        <a href="video.html">Video script</a>
+        <a href="presentation.html">Presentation script</a>
+      </nav>
+    </div>
+  </header>
+  <main class="guide-main">
+    <header class="guide-title">
+      <p class="guide-author">K. Sushmitha</p>
+      <h1>CSS layout</h1>
+      <p>Viva questions from the classroom source. Open each follow-up after practising the core answer.</p>
+      <a class="button primary" href="../index.html">Open the demo</a>
+    </header>
+    <section class="question" id="question-7" aria-labelledby="question-7-title">
+      <h2 id="question-7-title">7. How can the navigation switch pages without a router?</h2>
+      <p class="answer">Links point to fragments such as #checkout. The targeted section matches :target and becomes visible. With no matching target, CSS displays Overview. The URL fragment updates browser history, so Back can revisit earlier sections.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Click Point of sale and inspect the URL fragment. Press browser Back.</dd>
+      </dl>
+      <details>
+        <summary>What if no section matches the fragment?</summary>
+        <p>The default CSS rule matches a main element with no targeted page and displays the Overview section.</p>
+      </details>
+    </section>
+    <section class="question" id="question-8" aria-labelledby="question-8-title">
+      <h2 id="question-8-title">8. What does :has() do here?</h2>
+      <p class="answer">It lets a selector check for a matching descendant. For example, body:has(#checkout:target) lets CSS highlight the checkout navigation link when that section is selected. The related :not(:has(...)) rule provides the default view.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Find the active-link rule that checks the DOM for the selected section.</dd>
+      </dl>
+      <details>
+        <summary>Does :has() select the matched child?</summary>
+        <p>It selects the element before :has(). The child match is the condition. Here the condition ties the body’s selected section to the active link styling.</p>
+      </details>
+    </section>
+    <section class="question" id="question-9" aria-labelledby="question-9-title">
+      <h2 id="question-9-title">9. Why use Grid in .layout and Flexbox in the sidebar?</h2>
+      <p class="answer">Grid defines the sidebar and content as two columns. Flexbox arranges sidebar items vertically, and the note can sit at the bottom. On narrow screens the navigation uses a wrapping flex row.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Resize the window and compare the navigation with the wide layout.</dd>
+      </dl>
+      <details>
+        <summary>How can you tell Grid from Flexbox in the file?</summary>
+        <p>Grid defines the outer columns. Flexbox arranges a one-dimensional group such as nav links or actions. The two can be nested.</p>
+      </details>
+    </section>
+    <section class="question" id="question-10" aria-labelledby="question-10-title">
+      <h2 id="question-10-title">10. What does minmax(0, 1fr) solve?</h2>
+      <p class="answer">It lets the main grid column shrink below wide content’s intrinsic minimum. The table wrapper then scrolls horizontally. This keeps a wide invoice or stock table from forcing the whole page to overflow.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Open the expiry table at phone width and scroll horizontally inside it.</dd>
+      </dl>
+      <details>
+        <summary>Why give main a minimum width of zero as well?</summary>
+        <p>Grid items can have automatic minimum sizes based on their content. Allowing the content area to shrink makes the table wrapper handle the overflow.</p>
+      </details>
+    </section>
+    <section class="question" id="question-11" aria-labelledby="question-11-title">
+      <h2 id="question-11-title">11. Which declaration wins when two CSS rules conflict?</h2>
+      <p class="answer">The cascade compares origin and importance, then criteria such as specificity and source order. For equally important author rules in the same layer, an ID selector generally beats a class selector. If specificity ties, the later rule wins.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Use DevTools to inspect a navigation link before and after selecting it.</dd>
+      </dl>
+      <details>
+        <summary>How do you compare :has() selector specificity?</summary>
+        <p>Specificity for :has() comes from the most specific selector in its argument. Compare the actual rules that apply to the same property and element.</p>
+      </details>
+    </section>
+    <section class="question" id="question-12" aria-labelledby="question-12-title">
+      <h2 id="question-12-title">12. How does the invoice print by itself?</h2>
+      <p class="answer">The Print invoice button calls window.print(). The @media print rules hide the main layout and buttons and restyle the open invoice dialog so it fits the printed page.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Open a saved invoice and show Print preview without submitting a print job.</dd>
+      </dl>
+      <details>
+        <summary>Where is the printed value calculated?</summary>
+        <p>JavaScript has already calculated and inserted the invoice values. Print CSS changes how those values are laid out on paper.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="guide-footer">
+    <a href="index.html">All MediStock guides</a>
+    <p>Classroom edition · Fictional demo records</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d38">
+  <title>Classroom presentation script | MediStock Classroom</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="guides.css">
+</head>
+<body class="guide">
+  <header class="guide-header">
+    <div class="guide-header-inner">
+      <a class="brand" href="../index.html"><span aria-hidden="true">+</span>MediStock</a>
+      <nav aria-label="Study guides">
+        <a href="index.html">Guide index</a>
+        <a href="video.html">Video script</a>
+        <a href="presentation.html">Presentation script</a>
+      </nav>
+    </div>
+  </header>
+  <main class="guide-main">
+    <header class="guide-title">
+      <p class="guide-author">K. Sushmitha</p>
+      <h1>Classroom presentation script</h1>
+      <p>An easy-English talk with speaking lines and a live demonstration.</p>
+      <a class="button primary" href="../index.html">Open the demo</a>
+    </header>
+    <section class="script-step" id="step-1" aria-labelledby="heading-1">
+      <header class="step-heading">
+        <p class="step-time">Opening</p>
+        <h2 id="heading-1">Introduce the problem</h2>
+      </header>
+      <dl class="script-cues">
+        <div>
+          <dt>On screen</dt>
+          <dd>Show the title slide or the Overview page.</dd>
+        </div>
+        <div>
+          <dt>Say aloud</dt>
+          <dd><blockquote><p>Good morning. My name is K. Sushmitha. My project is MediStock. A pharmacy needs to know how much stock it can sell and which batch should be used first. I’ll use one sale to show how my project connects stock with the invoice.</p></blockquote></dd>
+        </div>
+        <div class="rehearsal">
+          <dt>Rehearsal cue</dt>
+          <dd>If you use the earlier PowerPoint, switch to the classroom site when you reach the live demo. This edition opens directly to Overview.</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="script-step" id="step-2" aria-labelledby="heading-2">
+      <header class="step-heading">
+        <p class="step-time">Stock</p>
+        <h2 id="heading-2">Explain medicine and batch</h2>
+      </header>
+      <dl class="script-cues">
+        <div>
+          <dt>On screen</dt>
+          <dd>Open Medicines. Point to Available and On hand, then show the expired batch under Expiry tracking.</dd>
+        </div>
+        <div>
+          <dt>Say aloud</dt>
+          <dd><blockquote><p>One medicine can come in several batches. Each has its own quantity, price, and expiry date. The app lists expired stock but excludes it from the available quantity. That is why fourteen units on hand here means only six can be sold.</p></blockquote></dd>
+        </div>
+        <div class="rehearsal">
+          <dt>Rehearsal cue</dt>
+          <dd>If the teacher asks why expiry matters, compare the same medicine’s earlier and later batches. Give the batch code as well as the expiry date.</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="script-step" id="step-3" aria-labelledby="heading-3">
+      <header class="step-heading">
+        <p class="step-time">Sale</p>
+        <h2 id="heading-3">Work through the example</h2>
+      </header>
+      <dl class="script-cues">
+        <div>
+          <dt>On screen</dt>
+          <dd>Open Point of sale. Select Demo Pain Relief, enter 3, and complete the sale.</dd>
+        </div>
+        <div>
+          <dt>Say aloud</dt>
+          <dd><blockquote><p>The app first checks whether there are enough unexpired units. It then uses two units from the earliest valid batch and one unit from the next batch. The price is sixteen plus ten rupees. Five percent demo tax adds one rupee and thirty paise. The invoice total is twenty-seven rupees and thirty paise.</p></blockquote></dd>
+        </div>
+        <div class="rehearsal">
+          <dt>Rehearsal cue</dt>
+          <dd>Point to the two invoice rows. If the live demo is unavailable, use the numbers on this page and explain them in the same order.</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="script-step" id="step-4" aria-labelledby="heading-4">
+      <header class="step-heading">
+        <p class="step-time">Code</p>
+        <h2 id="heading-4">Point to the implementation</h2>
+      </header>
+      <dl class="script-cues">
+        <div>
+          <dt>On screen</dt>
+          <dd>Show the form in index.html, the navigation rule in styles.css, and allocateFefo in app.js.</dd>
+        </div>
+        <div>
+          <dt>Say aloud</dt>
+          <dd><blockquote><p>In HTML, I wrote the screens, forms, tables, and invoice dialog. In CSS, I used Grid for the wider layout and a media query for the mobile view. In JavaScript, allocateFefo filters out expired batches, then uses the earlier valid batch first.</p></blockquote></dd>
+        </div>
+        <div class="rehearsal">
+          <dt>Rehearsal cue</dt>
+          <dd>For a deeper follow-up, explain that Math.min chooses the smaller of the requested remainder and the units in the current batch. That is how one sale can span two batches.</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="script-step" id="step-5" aria-labelledby="heading-5">
+      <header class="step-heading">
+        <p class="step-time">Closing</p>
+        <h2 id="heading-5">Show persistence and invite questions</h2>
+      </header>
+      <dl class="script-cues">
+        <div>
+          <dt>On screen</dt>
+          <dd>Open Sales history, refresh, and point to the same invoice.</dd>
+        </div>
+        <div>
+          <dt>Say aloud</dt>
+          <dd><blockquote><p>The sale and stock deduction are written together in one saved record. Vercel serves the website files, and localStorage keeps this session’s fictional stock and sales in the browser. Another browser starts with its own data. Thank you. I’m ready for your questions.</p></blockquote></dd>
+        </div>
+        <div class="rehearsal">
+          <dt>Rehearsal cue</dt>
+          <dd>If asked about the language percentage, say it is a repository byte share. The HTML video, presentation, and viva pages are included in that calculation.</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="guide-panel">
+      <h2>The sample order</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Demo Pain Relief checkout in a fresh browser session</caption>
+          <thead>
+            <tr>
+              <th scope="col">Batch</th>
+              <th scope="col">Units sold</th>
+              <th scope="col">Unit price</th>
+              <th scope="col">Line amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">DEMO-02, earlier valid expiry</th>
+              <td>2</td>
+              <td>₹8.00</td>
+              <td>₹16.00</td>
+            </tr>
+            <tr>
+              <th scope="row">DEMO-01, later valid expiry</th>
+              <td>1</td>
+              <td>₹10.00</td>
+              <td>₹10.00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="3">Subtotal</th>
+              <td>₹26.00</td>
+            </tr>
+            <tr>
+              <th scope="row" colspan="3">Demo tax at 5%</th>
+              <td>₹1.30</td>
+            </tr>
+            <tr>
+              <th scope="row" colspan="3">Invoice total</th>
+              <td>₹27.30</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p>Expired batch DEMO-00 contributes zero units to the sale. After checkout, three unexpired units remain available.</p>
+    </section>
+  </main>
+  <footer class="guide-footer">
+    <a href="index.html">All MediStock guides</a>
+    <p>Classroom edition · Fictional demo records</p>
+  </footer>
+</body>
+</html>

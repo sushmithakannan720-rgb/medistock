@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d38">
+  <title>Demo and viva guides | MediStock Classroom</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="guides.css">
+</head>
+<body class="guide">
+  <header class="guide-header">
+    <div class="guide-header-inner">
+      <a class="brand" href="../index.html"><span aria-hidden="true">+</span>MediStock</a>
+      <nav aria-label="Study guides">
+        <a href="index.html">Guide index</a>
+        <a href="video.html">Video script</a>
+        <a href="presentation.html">Presentation script</a>
+      </nav>
+    </div>
+  </header>
+  <main class="guide-main">
+    <header class="guide-title">
+      <p class="guide-author">K. Sushmitha</p>
+      <h1>Demo and viva guides</h1>
+      <p>Recording cues, classroom speaking notes, and code questions for MediStock.</p>
+      <a class="button primary" href="../index.html">Open the demo</a>
+    </header>
+    <section class="guide-panel">
+      <h2>Presentation materials</h2>
+      <ul class="guide-links">
+        <li><a href="video.html">Video recording</a> · Five scenes with click cues and spoken lines.</li>
+        <li><a href="presentation.html">Classroom talk</a> · An easy-English explanation and a sample checkout to demonstrate.</li>
+      </ul>
+    </section>
+    <section class="guide-panel">
+      <h2>Code viva</h2>
+      <p>Read the model answer, find the relevant code, then open the follow-up.</p>
+      <ol class="guide-links">
+        <li><a href="html.html">HTML structure</a></li>
+        <li><a href="css.html">CSS layout</a></li>
+        <li><a href="javascript.html">JavaScript and the DOM</a></li>
+        <li><a href="billing.html">FEFO and billing</a></li>
+        <li><a href="storage.html">Storage and deployment</a></li>
+      </ol>
+    </section>
+    <section class="guide-panel">
+      <h2>Rehearsal checks</h2>
+      <dl class="script-cues">
+        <div>
+          <dt>Overselling</dt>
+          <dd>Attempt a seven-unit sale of Demo Pain Relief in a fresh session. The app should report insufficient stock and leave Sales history empty.</dd>
+        </div>
+        <div>
+          <dt>Batch receiving</dt>
+          <dd>Receive a fictional batch with a future expiry and a unique code. Search for the medicine and verify that available stock increased.</dd>
+        </div>
+        <div>
+          <dt>Duplicate code</dt>
+          <dd>Enter that code again for the same medicine with different capitalization. Verify that no extra units appear.</dd>
+        </div>
+        <div>
+          <dt>Invoice printing</dt>
+          <dd>Open a saved invoice and choose Print invoice. Check that the sidebar is absent from the print view.</dd>
+        </div>
+        <div>
+          <dt>Mobile layout</dt>
+          <dd>Narrow the viewport and scroll the expiry table. Check that the navigation stays usable at the narrower width.</dd>
+        </div>
+      </dl>
+    </section>
+    <section class="guide-panel">
+      <h2>The sample order</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Demo Pain Relief checkout in a fresh browser session</caption>
+          <thead>
+            <tr>
+              <th scope="col">Batch</th>
+              <th scope="col">Units sold</th>
+              <th scope="col">Unit price</th>
+              <th scope="col">Line amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">DEMO-02, earlier valid expiry</th>
+              <td>2</td>
+              <td>₹8.00</td>
+              <td>₹16.00</td>
+            </tr>
+            <tr>
+              <th scope="row">DEMO-01, later valid expiry</th>
+              <td>1</td>
+              <td>₹10.00</td>
+              <td>₹10.00</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <th scope="row" colspan="3">Subtotal</th>
+              <td>₹26.00</td>
+            </tr>
+            <tr>
+              <th scope="row" colspan="3">Demo tax at 5%</th>
+              <td>₹1.30</td>
+            </tr>
+            <tr>
+              <th scope="row" colspan="3">Invoice total</th>
+              <td>₹27.30</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <p>Expired batch DEMO-00 contributes zero units to the sale. After checkout, three unexpired units remain available.</p>
+    </section>
+  </main>
+  <footer class="guide-footer">
+    <a href="index.html">All MediStock guides</a>
+    <p>Classroom edition · Fictional demo records</p>
+  </footer>
+</body>
+</html>

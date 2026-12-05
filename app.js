@@ -1,205 +1,158 @@
 "use strict";
 
-const $ = (selector) => document.querySelector(selector);
-const storageKey = "medistock.classroom.v1";
-const saleForm = $("#sale-form");
-const receiveForm = $("#receive-form");
-const currency = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" });
-const money = (paise) => currency.format(paise / 100);
-const data = (form) => Object.fromEntries(new FormData(form));
-const template = (id) => $(id).content.firstElementChild.cloneNode(true);
-const units = (batches) => batches.reduce((total, batch) => total + batch.quantity, 0);
-const read = () => JSON.parse(localStorage.getItem(storageKey));
-const save = (state) => localStorage.setItem(storageKey, JSON.stringify(state));
-const names = (batches) => [...new Set(batches.map((batch) => batch.medicine))].sort();
+const $ = (id) => document.getElementById(id);
+const key = "medistock.classroom.v1";
+const saleForm = $("sale-form");
+const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format;
+const amount = (paise) => money(paise / 100);
+const formatDay = new Intl.DateTimeFormat("sv-SE").format;
+const read = () => JSON.parse(localStorage.getItem(key));
+const save = (state) => localStorage.setItem(key, JSON.stringify(state));
+const stock = (rows) => rows.reduce((sum, row) => sum + row.quantity, 0);
 const byExpiry = (a, b) => a.expiry.localeCompare(b.expiry) || a.id - b.id;
 
-function dateKey(offset = 0) {
+function day(offset = 0) {
   const date = new Date();
   date.setDate(date.getDate() + offset);
-  return new Intl.DateTimeFormat("sv-SE").format(date);
+  return formatDay(date);
 }
 
-function seed() {
-  const openingStock = $("#opening-stock").content.querySelectorAll("li");
-  const batches = Array.from(openingStock, (item, id) => ({
-    id, medicine: item.textContent.trim(), batch: item.dataset.code,
-    quantity: Number(item.dataset.units), price: Number(item.dataset.price),
-    expiry: dateKey(Number(item.dataset.expiresIn))
-  }));
-  save({ batches, sales: [] });
-}
-
-function allocateFefo(batches, medicine, quantity, today = dateKey()) {
-  const eligible = batches.filter((batch) =>
-    batch.medicine === medicine && batch.quantity > 0 && batch.expiry >= today
-  ).sort(byExpiry);
-  const available = units(eligible);
+function allocateFefo(batches, medicine, quantity) {
+  const today = day();
+  const eligible = batches.filter((b) => b.medicine === medicine && b.quantity > 0 && b.expiry >= today).sort(byExpiry);
+  const available = stock(eligible);
   if (available < quantity) throw Error("Only " + available + " unexpired units are available.");
   const lines = [];
-  for (const batch of eligible) {
-    const taken = Math.min(batch.quantity, quantity);
-    lines.push({ id: batch.id, batch: batch.batch, units: taken, price: batch.price });
-    quantity -= taken;
+  for (const { id, batch, price, quantity: inBatch } of eligible) {
+    const units = Math.min(inBatch, quantity);
+    lines.push({ id, batch, price, units });
+    quantity -= units;
     if (!quantity) break;
   }
   return lines;
 }
 
-function calculate({ batches }, { medicine, quantity }) {
-  const count = Number(quantity);
-  if (!medicine || !Number.isInteger(count) || count < 1 || count > 100000) {
-    throw Error("Choose a medicine and enter a valid whole quantity.");
-  }
-  const lines = allocateFefo(batches, medicine, count);
-  const subtotal = lines.reduce((sum, line) => sum + line.units * line.price, 0);
-  const tax = Math.round(subtotal * 0.05);
-  return { lines, subtotal, tax, total: subtotal + tax };
-}
-
-function table(id, rows, empty) {
+function rows(id, data) {
   const body = $(id);
   body.replaceChildren();
-  for (const row of rows) {
-    const tr = body.insertRow();
-    for (const value of row) tr.insertCell().append(value);
+  for (const values of data) {
+    const row = body.insertRow();
+    for (const value of values) row.insertCell().append(value);
   }
-  if (empty) $(empty).hidden = rows.length > 0;
+  const empty = $(id + "-empty");
+  if (empty) empty.hidden = data.length > 0;
 }
 
-function totals(prefix, bill) {
-  for (const key of ["subtotal", "tax", "total"]) {
-    $("#" + prefix + "-" + key).textContent = bill ? money(bill[key]) : "—";
-  }
-}
-
-function showInvoice(sale) {
-  $("#invoice-title").textContent = sale.number;
-  $("#invoice-details").textContent = [sale.date, "Walk-in customer", sale.payment].join(" · ");
-  table("#invoice-rows", sale.lines.map((line) =>
-    [sale.medicine, line.batch, line.units, money(line.price), money(line.units * line.price)]));
-  totals("invoice", sale);
-  $("#invoice").showModal();
-}
-
-function message(id, text = "", error = false) {
-  $(id).textContent = text;
-  $(id).classList.toggle("error", error);
-}
-
-function preview() {
-  try {
-    totals("quote", saleForm.elements.medicine.value ? calculate(read(), data(saleForm)) : null);
-    message("#sale-message");
-  } catch (error) {
-    totals("quote", null);
-    message("#sale-message", error.message, true);
-  }
-}
-
-function medicines(batches = read().batches, today = dateKey()) {
-  const query = $("#search").value.trim().toLowerCase();
-  table("#medicine-rows", names(batches).filter((name) => name.toLowerCase().includes(query)).map((name) => {
-    const all = batches.filter((batch) => batch.medicine === name);
-    const available = all.filter((batch) => batch.quantity > 0 && batch.expiry >= today).sort(byExpiry);
-    return [name, units(available), units(all), available[0]?.expiry ?? "—"];
-  }), "#medicine-empty");
+function invoice(sale) {
+  $("invoice-title").textContent = sale.number;
+  $("invoice-details").textContent = sale.date + " · Walk-in customer · " + sale.payment;
+  rows("invoice-rows", sale.lines.map((line) =>
+    [sale.medicine, line.batch, line.units, amount(line.price), amount(line.units * line.price)]));
+  for (const part of ["subtotal", "tax", "total"]) $("invoice-" + part).textContent = amount(sale[part]);
+  $("invoice").showModal();
 }
 
 function render() {
   const { batches, sales } = read();
-  const today = dateKey();
-  const cutoff = dateKey(30);
-  const stocked = batches.filter((batch) => batch.quantity > 0).sort(byExpiry);
-  const available = stocked.filter((batch) => batch.expiry >= today);
-  const alerts = stocked.filter((batch) => batch.expiry <= cutoff);
-  $("#available-units").textContent = units(available);
-  $("#expiring-batches").textContent = available.filter((batch) => batch.expiry <= cutoff).length;
-  $("#today-revenue").textContent = money(sales.filter((sale) => sale.date === today)
-    .reduce((total, sale) => total + sale.total, 0));
-  $("#stock-alerts").replaceChildren(...(alerts.length ? alerts.map((batch) => {
-    const item = template("#stock-alert");
-    item.textContent = [batch.medicine, batch.batch, batch.expiry < today ? "Expired" : "Expires " + batch.expiry].join(" · ");
-    return item;
-  }) : [template("#no-stock-alert")]));
-  medicines(batches, today);
-  $("#medicine-names").replaceChildren(...names(batches).map((name) => new Option(name)));
+  const today = day();
+  const cutoff = day(30);
+  const ordered = batches.filter((b) => b.quantity).sort(byExpiry);
+  const available = ordered.filter((b) => b.expiry >= today);
+  const groups = Map.groupBy(batches, (b) => b.medicine);
+  const search = $("search").value.trim().toLowerCase();
+  $("available-units").textContent = stock(available);
+  $("expiring-batches").textContent = available.filter((b) => b.expiry <= cutoff).length;
+  $("today-revenue").textContent = amount(sales.reduce((sum, sale) => sum + (sale.date === today ? sale.total : 0), 0));
+
+  rows("medicine-rows", [...groups].filter(([name]) => name.toLowerCase().includes(search)).map(([name, all]) => {
+    const valid = available.filter((b) => b.medicine === name);
+    return [name, stock(valid), stock(all), valid[0]?.expiry ?? "—"];
+  }));
+  rows("expiry-rows", ordered.map(({ medicine, batch, quantity, expiry }) =>
+    [medicine, batch, quantity, expiry, expiry < today ? "Expired" : expiry <= cutoff ? "Within 30 days" : "Available"]));
+  rows("sale-rows", sales.slice().reverse().map((sale) => {
+    const button = $("invoice-action").content.firstElementChild.cloneNode(true);
+    button.onclick = () => invoice(sale);
+    return [sale.number, sale.date, sale.medicine, sale.payment, amount(sale.total), button];
+  }));
   const select = saleForm.elements.medicine;
-  const current = select.value;
-  const sellable = names(available);
+  const chosen = select.value;
+  const names = [...groups.keys()].sort();
+  $("medicine-names").replaceChildren(...names.map((name) => new Option(name)));
+  const sellable = names.filter((name) => available.some((b) => b.medicine === name));
   select.replaceChildren(new Option("Select medicine", ""), ...sellable.map((name) => new Option(name)));
-  if (sellable.includes(current)) select.value = current;
-  receiveForm.elements.expiry.min = today;
-  table("#expiry-rows", stocked.map((batch) => [
-    batch.medicine, batch.batch, batch.quantity, batch.expiry,
-    batch.expiry < today ? "Expired" : batch.expiry <= cutoff ? "Within 30 days" : "Available"
-  ]), "#expiry-empty");
-  table("#sale-rows", [...sales].reverse().map((sale) => {
-    const button = template("#invoice-action");
-    button.onclick = () => showInvoice(sale);
-    return [sale.number, sale.date, sale.medicine, sale.payment, money(sale.total), button];
-  }), "#sales-empty");
-  preview();
+  if (sellable.includes(chosen)) select.value = chosen;
 }
 
-function receive(state, values) {
-  const name = values.medicine.trim();
-  const batch = values.batch.trim();
-  if (!name || !batch || values.expiry < dateKey()) throw Error("Enter a valid batch and expiry date.");
-  const medicine = names(state.batches).find((item) => item.toLowerCase() === name.toLowerCase()) || name;
-  if (state.batches.some((item) => item.medicine === medicine && item.batch.toLowerCase() === batch.toLowerCase())) {
+function receive(state, input) {
+  const name = input.medicine.trim();
+  const batch = input.batch.trim();
+  if (!name || !batch || input.expiry < day()) throw Error("Enter a valid batch and expiry date.");
+  const medicine = state.batches.find((b) => b.medicine.toLowerCase() === name.toLowerCase())?.medicine || name;
+  if (state.batches.some((b) => b.medicine === medicine && b.batch.toLowerCase() === batch.toLowerCase())) {
     throw Error("This medicine already has that batch code.");
   }
-  state.batches.push({ id: state.batches.length, medicine, batch, expiry: values.expiry,
-    quantity: Number(values.quantity), price: Math.round(Number(values.price) * 100) });
+  state.batches.push({ id: state.batches.length, medicine, batch, expiry: input.expiry,
+    quantity: Number(input.quantity), price: Math.round(Number(input.price) * 100) });
 }
 
-function checkout(state, values) {
-  const bill = calculate(state, values);
-  for (const line of bill.lines) state.batches.find((batch) => batch.id === line.id).quantity -= line.units;
-  const number = "INV-" + String(state.sales.length + 1).padStart(4, "0");
-  const sale = { ...bill, number, date: dateKey(), medicine: values.medicine, payment: values.payment };
+function checkout(state, { medicine, quantity, payment }) {
+  const count = Number(quantity);
+  if (!medicine || !Number.isInteger(count) || count < 1 || count > 100000) {
+    throw Error("Choose a medicine and enter a valid whole quantity.");
+  }
+  const lines = allocateFefo(state.batches, medicine, count);
+  const subtotal = lines.reduce((sum, line) => sum + line.units * line.price, 0);
+  const tax = Math.round(subtotal * 0.05);
+  for (const line of lines) state.batches.find((b) => b.id === line.id).quantity -= line.units;
+  const sale = { lines, medicine, payment, subtotal, tax, total: subtotal + tax, date: day(),
+    number: "INV-" + String(state.sales.length + 1).padStart(4, "0") };
   state.sales.push(sale);
   return sale;
 }
 
-// Commit inventory and the invoice in one saved snapshot.
-function handle(form, action, status) {
-  form.addEventListener("submit", async (event) => {
+function bind(id, action, status) {
+  const form = $(id);
+  form.onsubmit = async (event) => {
     event.preventDefault();
-    const submit = event.submitter || form.querySelector("button");
-    const values = data(form);
-    submit.disabled = true;
+    const input = Object.fromEntries(new FormData(form));
+    const button = form.querySelector("button");
+    button.disabled = true;
     try {
       const commit = () => {
-        if (!read()) seed();
         const state = read();
-        const result = action(state, values);
+        const sale = action(state, input);
         save(state);
-        return result;
+        return sale;
       };
-      const sale = navigator.locks ? await navigator.locks.request(storageKey, commit) : commit();
+      const sale = navigator.locks ? await navigator.locks.request(key, commit) : commit();
       form.reset();
       render();
-      if (sale) showInvoice(sale);
-      else message(status, "Batch saved.");
+      $(status).textContent = sale ? "" : "Batch saved.";
+      if (sale) invoice(sale);
     } catch (error) {
-      message(status, error.message, true);
+      $(status).textContent = error.message;
     } finally {
-      submit.disabled = false;
+      button.disabled = false;
     }
-  });
+  };
 }
 
-handle(receiveForm, receive, "#receive-message");
-handle(saleForm, checkout, "#sale-message");
-$("#search").addEventListener("input", () => medicines());
-$("#print-invoice").addEventListener("click", () => window.print());
-saleForm.addEventListener("input", preview);
-window.addEventListener("storage", (event) => { if (event.key === storageKey && event.newValue) render(); });
+bind("receive-form", receive, "receive-message");
+bind("sale-form", checkout, "sale-message");
+$("search").oninput = render;
+$("print-invoice").onclick = () => window.print();
+window.addEventListener("storage", (event) => { if (event.key === key && event.newValue) render(); });
 try {
-  if (!read()) seed();
+  if (!read()) {
+    const batches = Array.from($("opening-stock").content.querySelectorAll("li"), (row, id) => {
+      const { code, units, price, expiresIn } = row.dataset;
+      return { id, medicine: row.textContent.trim(), batch: code, quantity: +units, price: +price, expiry: day(+expiresIn) };
+    });
+    save({ batches, sales: [] });
+  }
+  $("receive-form").elements.expiry.min = day();
   render();
 } catch {
-  $("#storage-warning").hidden = false;
+  $("storage-warning").hidden = false;
 }

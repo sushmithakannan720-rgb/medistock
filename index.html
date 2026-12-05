@@ -18,6 +18,7 @@
         <a href="#expiry">Expiry tracking</a>
         <a href="#checkout">Point of sale</a>
         <a href="#sales">Sales history</a>
+        <a href="guides/index.html">Demo and viva guides</a>
       </nav>
       <p class="sidebar-note">Classroom demo<br>Fictional records</p>
     </aside>
@@ -52,7 +53,7 @@
             <h2>Stock alerts</h2>
             <a href="#expiry">View expiry tracking</a>
           </div>
-          <ul id="stock-alerts" class="stock-alerts"></ul>
+          <p>Use Expiry tracking to review expired batches and batches due within 30 days.</p>
         </section>
       </section>
 
@@ -82,7 +83,7 @@
               <tbody id="medicine-rows"></tbody>
             </table>
           </div>
-          <p class="empty" id="medicine-empty">No matching medicines.</p>
+          <p class="empty" id="medicine-rows-empty">No matching medicines.</p>
         </section>
         <section class="panel">
           <h2>Receive batch</h2>
@@ -137,14 +138,14 @@
               <tbody id="expiry-rows"></tbody>
             </table>
           </div>
-          <p class="empty" id="expiry-empty">No batches with stock.</p>
+          <p class="empty" id="expiry-rows-empty">No batches with stock.</p>
         </section>
       </section>
 
       <section class="page" id="checkout" aria-labelledby="checkout-title">
         <header>
           <h1 id="checkout-title">Point of sale</h1>
-          <p>Bill one medicine per invoice. Stock comes from the earliest-expiring eligible batch.</p>
+          <p>Bill one medicine per invoice. Stock comes from the earliest-expiring eligible batch. Totals appear on the completed invoice.</p>
         </header>
         <section class="panel checkout-panel">
           <h2>New invoice</h2>
@@ -167,20 +168,6 @@
                 </select>
               </label>
             </div>
-            <dl class="totals">
-              <div>
-                <dt>Subtotal</dt>
-                <dd id="quote-subtotal">—</dd>
-              </div>
-              <div>
-                <dt>Demo tax (5%)</dt>
-                <dd id="quote-tax">—</dd>
-              </div>
-              <div>
-                <dt>Total</dt>
-                <dd id="quote-total">—</dd>
-              </div>
-            </dl>
             <button class="primary">Complete sale</button>
             <p id="sale-message" role="status"></p>
           </form>
@@ -208,7 +195,7 @@
               <tbody id="sale-rows"></tbody>
             </table>
           </div>
-          <p class="empty" id="sales-empty">Completed sales will appear here.</p>
+          <p class="empty" id="sale-rows-empty">Completed sales will appear here.</p>
         </section>
       </section>
 
@@ -280,9 +267,6 @@
       </li>
     </ul>
   </template>
-  <template id="stock-alert"><li></li></template>
-  <template id="no-stock-alert"><li>No expired or soon-expiring stock.</li></template>
   <template id="invoice-action"><button type="button">View invoice</button></template>
 </body>
 </html>
-

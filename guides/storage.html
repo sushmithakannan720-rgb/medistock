@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123d38">
+  <title>Storage and deployment | MediStock Classroom</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="guides.css">
+</head>
+<body class="guide">
+  <header class="guide-header">
+    <div class="guide-header-inner">
+      <a class="brand" href="../index.html"><span aria-hidden="true">+</span>MediStock</a>
+      <nav aria-label="Study guides">
+        <a href="index.html">Guide index</a>
+        <a href="video.html">Video script</a>
+        <a href="presentation.html">Presentation script</a>
+      </nav>
+    </div>
+  </header>
+  <main class="guide-main">
+    <header class="guide-title">
+      <p class="guide-author">K. Sushmitha</p>
+      <h1>Storage and deployment</h1>
+      <p>Viva questions from the classroom source. Open each follow-up after practising the core answer.</p>
+      <a class="button primary" href="../index.html">Open the demo</a>
+    </header>
+    <section class="question" id="question-25" aria-labelledby="question-25-title">
+      <h2 id="question-25-title">25. Why does the invoice survive a refresh?</h2>
+      <p class="answer">localStorage keeps strings on the current origin. save() serializes batches and sales into one JSON value, and read() parses it. Refreshing the page reads that saved value. A private session or another device starts with its own records.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Complete a sale, reload Sales history, and reopen its invoice.</dd>
+      </dl>
+      <details>
+        <summary>Can another computer see the same invoice from the same website?</summary>
+        <p>A different browser profile has its own localStorage. Shared records would need a backend reachable from both computers.</p>
+      </details>
+    </section>
+    <section class="question" id="question-26" aria-labelledby="question-26-title">
+      <h2 id="question-26-title">26. How do the invoice and stock update stay together?</h2>
+      <p class="answer">checkout() calculates the bill, changes the batch quantities in the loaded snapshot, and adds the sale. The handler writes that snapshot once. If validation throws before the write, the original snapshot is still saved.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Find the localStorage.setItem call and the state object sent to it.</dd>
+      </dl>
+      <details>
+        <summary>What if saving throws after the in-memory update?</summary>
+        <p>The modified snapshot is not persisted. On the next render or successful read, the browser reads the previously saved JSON if it is available.</p>
+      </details>
+    </section>
+    <section class="question" id="question-27" aria-labelledby="question-27-title">
+      <h2 id="question-27-title">27. What happens if two tabs submit at the same time?</h2>
+      <p class="answer">When navigator.locks is available, the shared lock makes one commit finish before the other reads and writes. Checkout recalculates using the latest saved stock inside the lock. Without Web Locks, competing tabs can race because localStorage does not lock the whole read-modify-write sequence.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Find navigator.locks.request and follow the callback to where it reads the state.</dd>
+      </dl>
+      <details>
+        <summary>What does the storage event do?</summary>
+        <p>It refreshes other open tabs when the shared value changes. It helps views stay current, while the lock handles overlapping writes.</p>
+      </details>
+    </section>
+    <section class="question" id="question-28" aria-labelledby="question-28-title">
+      <h2 id="question-28-title">28. What happens if a batch code is entered twice?</h2>
+      <p class="answer">receive() checks the selected medicine and compares batch codes without case sensitivity. It rejects a duplicate for the same medicine. A matching code on a different medicine is allowed.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Try adding a batch code already used for that medicine with a different letter case.</dd>
+      </dl>
+      <details>
+        <summary>Why does the duplicate check ignore letter case?</summary>
+        <p>Codes with different capitalization typically refer to the same batch. The app applies that convention within each medicine.</p>
+      </details>
+    </section>
+    <section class="question" id="question-29" aria-labelledby="question-29-title">
+      <h2 id="question-29-title">29. What does Vercel do, and what would a real multi-user pharmacy need?</h2>
+      <p class="answer">Vercel serves index.html, styles.css, and app.js. The browser runs the code and stores fictional records locally. A multi-user pharmacy would need a backend, a shared database, server-side permissions, and database transactions.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Open the Vercel site and compare it with a local copy of index.html.</dd>
+      </dl>
+      <details>
+        <summary>Where would a production audit trail go?</summary>
+        <p>A backend would store completed invoices, stock movements, authenticated user identities, and timestamps so the team can review changes centrally.</p>
+      </details>
+    </section>
+    <section class="question" id="question-30" aria-labelledby="question-30-title">
+      <h2 id="question-30-title">30. What does GitHub’s Languages percentage measure?</h2>
+      <p class="answer">GitHub adds the bytes of files recognized by Linguist on the default branch. The HTML guide pages count along with the runtime files. The three files used by the app have their own, different language share.</p>
+      <dl class="show-code">
+        <dt>What to point to</dt>
+        <dd>Open the GitHub repository’s Languages panel and compare it to the file list.</dd>
+      </dl>
+      <details>
+        <summary>Does the language percentage describe browser running time?</summary>
+        <p>No. GitHub sums the bytes in recognized source files on the default branch. The HTML scripts and guides count along with HTML used in the app.</p>
+      </details>
+    </section>
+  </main>
+  <footer class="guide-footer">
+    <a href="index.html">All MediStock guides</a>
+    <p>Classroom edition · Fictional demo records</p>
+  </footer>
+</body>
+</html>
